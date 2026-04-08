@@ -4,7 +4,7 @@
 
 ## Description
 
-Build a Semantic Search Engine with LangChain, Chroma, Python, Streamlit, and OpenAI. Users will be able to upload a file and ask the model questions about the file.
+Build a Semantic Search Engine with LangChain, Chroma, Python, Streamlit, and Google Gemini. Users will be able to upload a file and ask the model questions about the file.
 
 ### Follow the step-by-step tutorial here:
 
@@ -15,8 +15,7 @@ Build a Semantic Search Engine with LangChain, Chroma, Python, Streamlit, and Op
 # Cloning
 
 1. To clone the repo run this in your terminal: `git clone https://github.com/AbeTavarez/Semantic-Search-Engine.git`
-
-2. Create a `.env` file and add the OpenAI environment variable and API key: `OPENAI_API_KEY=add-your-key-here`
+2. Create a `.env` file and add the Gemini environment variable and API key: `GOOGLE_API_KEY=add-your-key-here`
 
 ## Docs
 

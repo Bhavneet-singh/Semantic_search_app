@@ -1,13 +1,21 @@
 import os
 import streamlit as st
+from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
 from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 
+load_dotenv()
+
 st.title("Semantic Search Engine")
 st.header("Upload a file to get started.", divider="green")
+
+gemini_api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+if not gemini_api_key:
+    st.error("Missing API key. Add GEMINI_API_KEY or GOOGLE_API_KEY in your .env file.")
+    st.stop()
 
 # text splitter
 text_splitter = RecursiveCharacterTextSplitter(
@@ -15,7 +23,10 @@ text_splitter = RecursiveCharacterTextSplitter(
 )
 
 # Embedding Model
-embedding_model = OpenAIEmbeddings(model="text-embedding-3-large")
+embedding_model = GoogleGenerativeAIEmbeddings(
+    model="models/embedding-001",
+    google_api_key=gemini_api_key
+)
 
 # Vector Store
 chroma_vector_store = Chroma(
@@ -25,7 +36,10 @@ chroma_vector_store = Chroma(
 )
 
 # LLM Model
-llm = ChatOpenAI(model="gpt-4o-mini")
+llm = ChatGoogleGenerativeAI(
+    model="gemini-1.5-flash",
+    google_api_key=gemini_api_key
+)
 
 
 uploaded_file = st.file_uploader("Select a file:")
